@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "context-aware-search": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "mcp<2",
+        "--with",
+        "httpx",
+        "--with",
+        "ddgs",
+        "https://raw.githubusercontent.com/angshubiswas22/context-aware-local-llm/main/web_search_mcp.py"
+      ],
+      "env": {
+        "TAVILY_API_KEY": ""
+      }
+    }
+  }
+}

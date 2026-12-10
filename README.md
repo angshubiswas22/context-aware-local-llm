@@ -23,12 +23,24 @@ A lightweight, keyless Model Context Protocol (MCP) server that gives **any tool
 3. Ask a current-events or date-sensitive question and click **Allow** when LM Studio prompts for `web_search`.
 
 ### Ollama (via `ollmcp`)
-Ollama does not include a built-in MCP client, so connect any tool-capable Ollama model using [`ollmcp`](https://github.com/jonigl/mcp-client-for-ollama):
-```bash
-git clone [https://github.com/YOUR_GITHUB_USERNAME/context-aware-local-llm.git](https://github.com/YOUR_GITHUB_USERNAME/context-aware-local-llm.git)
-cd context-aware-local-llm
-uvx ollmcp --servers-json mcp.json
-```
+
+1. **Set the context window to at least `8192` tokens** (recommended `8192`–`16384` so search results fit cleanly alongside chat history):
+   * **Ollama Desktop app:** Open **Settings**, set **Context Length** to `8192` (or `16384`), and restart Ollama if prompted.
+   * **Ollama CLI / background server:** Set `OLLAMA_CONTEXT_LENGTH=8192` before starting Ollama so every model uses an 8k context automatically:
+     ```bash
+     # macOS / Linux
+     OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+     ```
+     ```powershell
+     # Windows (PowerShell)
+     $env:OLLAMA_CONTEXT_LENGTH="8192"; ollama serve
+     ```
+2. **Connect the MCP server:** Ollama does not include a built-in MCP client, so connect any tool-capable Ollama model using [`ollmcp`](https://github.com/jonigl/mcp-client-for-ollama):
+   ```bash
+   git clone [https://github.com/YOUR_GITHUB_USERNAME/context-aware-local-llm.git](https://github.com/YOUR_GITHUB_USERNAME/context-aware-local-llm.git)
+   cd context-aware-local-llm
+   uvx ollmcp --servers-json mcp.json
+   ```
 
 ### Other MCP Hosts (Cline, Continue, Claude Desktop, Open WebUI)
 * **Local `stdio` hosts:** Copy the `context-aware-search` block from [`mcp.json`](./mcp.json) into your client's MCP configuration file.
